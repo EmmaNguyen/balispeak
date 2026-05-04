@@ -39,8 +39,14 @@ npm run dev
 ### Environment Setup
 Create a `.env.local` file with your API keys:
 ```
-OPENAI_API_KEY=your_openai_api_key_here
+VALSEA_API_KEY=your_valsea_api_key_here
 ```
+
+**API Services:**
+- **Valsea API**: Handles both AI chat completions and speech-to-text transcription
+  - Chat: `https://api.valsea.ai/v1/chat/completions` (model: valsea-fast)
+  - Transcribe: `https://api.valsea.ai/v1/audio/transcriptions` (model: valsea-transcribe)
+  - Get your API key at https://api.valsea.ai
 
 ## 💻 Usage
 
@@ -54,7 +60,7 @@ OPENAI_API_KEY=your_openai_api_key_here
 
 - **Framework**: Next.js 15 with React 19
 - **Styling**: TailwindCSS with custom design system
-- **AI**: OpenAI API for voice synthesis and conversation
+- **AI**: Valsea API for chat completions and speech-to-text
 - **Language**: TypeScript
 - **Deployment**: Vercel-ready
 
@@ -62,14 +68,26 @@ OPENAI_API_KEY=your_openai_api_key_here
 
 ```
 ├── app/
-│   ├── components/          # React components
+│   ├── api/                # API routes
+│   │   ├── chat/          # Chat completion endpoint
+│   │   └── transcribe/    # Speech-to-text endpoint
+│   ├── components/        # React components
 │   │   ├── conversation-demo.tsx
 │   │   └── mic-button.tsx
-│   ├── page.tsx            # Main landing page
-│   └── demo/               # Demo application
-├── public/                 # Static assets
-├── tailwind.config.ts      # Tailwind configuration
-└── next.config.ts         # Next.js configuration
+│   ├── demo/              # Demo application
+│   │   ├── demo-app.tsx
+│   │   ├── menu.ts
+│   │   └── page.tsx
+│   ├── globals.css        # Global styles
+│   ├── layout.tsx         # Root layout
+│   └── page.tsx          # Main landing page
+├── public/               # Static assets
+├── .env.local.example    # Environment variables template
+├── .gitignore           # Git ignore rules
+├── package.json         # Dependencies and scripts
+├── tailwind.config.ts   # Tailwind configuration
+├── tsconfig.json       # TypeScript configuration
+└── next.config.ts      # Next.js configuration
 ```
 
 ## 🎨 Design System
